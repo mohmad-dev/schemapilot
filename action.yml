@@ -1,0 +1,48 @@
+name: 'SchemaPilot'
+description: 'Zero-dependency database migration & schema safety linter, lock analyzer, and drift detector for SQL, Prisma, Drizzle, and Laravel.'
+author: 'mohmad-dev'
+branding:
+  icon: 'database'
+  color: 'indigo'
+
+inputs:
+  path:
+    description: 'Directory or file path to scan'
+    required: false
+    default: '.'
+  dialect:
+    description: 'Target dialect (auto, postgres, mysql, sqlite, laravel, prisma, drizzle)'
+    required: false
+    default: 'auto'
+  strict:
+    description: 'Fail CI on warnings in addition to errors'
+    required: false
+    default: 'false'
+  format:
+    description: 'Output format (pretty, json, sarif)'
+    required: false
+    default: 'pretty'
+  ignore:
+    description: 'Comma-separated rule IDs to ignore'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Run SchemaPilot
+      shell: bash
+      run: |
+        ARGS=("check" "${{ inputs.path }}" "--dialect" "${{ inputs.dialect }}" "--format" "${{ inputs.format }}")
+        if [ "${{ inputs.strict }}" = "true" ]; then ARGS+=("--strict"); fi
+        if [ -n "${{ inputs.ignore }}" ]; then ARGS+=("--ignore" "${{ inputs.ignore }}"); fi
+        if [ -f "dist/cli.js" ]; then
+          node dist/cli.js "${ARGS[@]}"
+        else
+          npx --yes @mohmad-dev/schemapilot@1.0.0 "${ARGS[@]}"
+        fi

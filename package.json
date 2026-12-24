@@ -1,0 +1,64 @@
+{
+  "name": "@mohmad-dev/schemapilot",
+  "version": "1.0.0",
+  "description": "Zero-dependency database migration & schema safety linter, lock/downtime analyzer, and schema drift detector for SQL, Prisma, Drizzle, and Laravel (CLI + TypeScript library).",
+  "keywords": [
+    "database",
+    "migrations",
+    "sql",
+    "prisma",
+    "drizzle",
+    "laravel",
+    "schema",
+    "linter",
+    "cli",
+    "ci",
+    "sarif",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev/schemapilot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/schemapilot.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "schemapilot": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/cli.ts --format esm",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
